@@ -1,17 +1,609 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CIRCLES — Arara</title>
-    <meta name="claude:search" content="Arara interativa com as camisetas do drop CIRCLES penduradas em cabides de madeira num trilho. Passe o mouse para virar cada peça de frente e clique para tirá-la do cabide e girar entre frente e costas. Visual de loja de streetwear, fundo creme e detalhes em azul-petróleo." />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="./assets/index-DN5PhkuD.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-C6u3zzF9.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="CIRCLES SUPPLY — streetwear de Curitiba. Drops limitados.">
+<title>CIRCLES SUPPLY — Drop 001</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ede0;
+  --bg-2:#ede5d4;
+  --cream:#f4ede0;
+  --ink:#0a0a0a;
+  --ink-soft:#3a3a3c;
+  --ink-mute:#6e6253;
+  --accent:#7a1e1e;
+  --accent-2:#ede8c0;
+  --rule:rgba(10,10,10,.15);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+html,body{overflow-x:hidden}
+body{
+  font-family:'Cormorant Garamond',system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  font-weight:400;
+  line-height:1.5;
+}
+
+/* grain fixed */
+.grain{position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.18;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch' seed='7'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+/* ===== tipografia ===== */
+
+/* ===== NAV ===== */
+.nav{position:sticky;top:0;z-index:50;padding:18px 28px;display:flex;justify-content:space-between;align-items:center;background:rgba(235,228,214,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.nav__logo{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:26px;font-weight:400;color:var(--ink);text-decoration:none;letter-spacing:-.02em;display:flex;align-items:baseline;gap:6px}
+.nav__logo em{font-style:normal;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;color:var(--ink-mute);text-transform:uppercase}
+.nav__links{display:flex;gap:28px;align-items:center}
+.nav__links a{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;color:var(--ink);text-decoration:none;text-transform:uppercase;transition:color .2s;position:relative}
+.nav__links a:hover{color:var(--accent)}
+.nav__cart{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;color:var(--ink);text-transform:uppercase;background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:8px}
+.nav__cart .n{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:10px}
+.nav__cart.has-items .n{background:var(--accent)}
+
+/* ===== ticker ===== */
+.ticker{overflow:hidden;background:var(--ink);color:var(--bg);padding:12px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.ticker__track{display:flex;gap:48px;white-space:nowrap;animation:tick 30s linear infinite;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.3em;text-transform:uppercase}
+.ticker__track span{display:inline-flex;align-items:center;gap:48px}
+.ticker__track::after{content:'✱';color:var(--accent-2)}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ===== HERO ===== */
+.hero{position:relative;padding:72px 28px 48px;max-width:1440px;margin:0 auto}
+.hero__grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;min-height:72vh}
+.hero__text{display:flex;flex-direction:column;gap:32px}
+.hero__eyebrow{display:flex;gap:16px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;color:var(--ink-soft);text-transform:uppercase}
+.hero__eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(184,68,31,.15);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero__title{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:clamp(68px,10vw,168px);line-height:.88;letter-spacing:-.035em;color:var(--ink)}
+.hero__title span{display:block;color:var(--accent)}
+.hero__caption{font-family:'Cormorant Garamond',sans-serif;font-size:17px;line-height:1.5;color:var(--ink-soft);max-width:440px}
+.hero__actions{display:flex;gap:16px;align-items:center;margin-top:8px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border-radius:0;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:background .2s,color .2s}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.btn--ghost{background:none;color:var(--ink)}
+.btn--ghost:hover{background:var(--ink);color:var(--bg)}
+
+.hero__img{position:relative;aspect-ratio:4/5;background:var(--bg-2);display:flex;align-items:center;justify-content:center;padding:32px;overflow:hidden}
+.hero__img::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 30%, rgba(245,239,227,.8), transparent 60%),linear-gradient(135deg, var(--bg-2), #c7b89a 100%)}
+.hero__img img{position:relative;width:85%;height:auto;max-height:95%;object-fit:contain;filter:drop-shadow(0 30px 40px rgba(26,21,16,.3))}
+.hero__img-tag{position:absolute;top:24px;left:24px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;color:var(--ink);text-transform:uppercase;background:var(--cream);padding:6px 10px;border:1px solid var(--rule)}
+.hero__img-meta{position:absolute;bottom:24px;right:24px;text-align:right;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.15em;color:var(--ink-soft);text-transform:uppercase;line-height:1.4}
+
+/* ===== DIVIDER ===== */
+.divider{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;padding:0 28px;max-width:1440px;margin:48px auto}
+.divider__line{height:1px;background:var(--rule)}
+.divider__label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.3em;color:var(--ink-mute);text-transform:uppercase}
+
+/* ===== SECTIONS ===== */
+section{max-width:1440px;margin:0 auto;padding:40px 28px 96px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:48px;gap:32px;flex-wrap:wrap}
+.sec-head h2{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:clamp(48px,7vw,96px);line-height:.92;letter-spacing:-.025em;color:var(--ink);max-width:70%}
+.sec-head h2 em{font-style:italic;color:var(--accent)}
+.sec-head__meta{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;color:var(--ink-soft);text-transform:uppercase;text-align:right;line-height:1.6}
+
+/* ===== PRODUCTS GRID ===== */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:4px}
+.item{position:relative;background:var(--bg-2);text-decoration:none;color:var(--ink);display:flex;flex-direction:column;cursor:pointer;transition:background .3s}
+.item:hover{background:#d4c9ac}
+.item__img{aspect-ratio:4/5;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:40px}
+.item__img::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%, rgba(245,239,227,.5), transparent 60%)}
+.item__img img{position:relative;width:78%;height:auto;max-height:90%;object-fit:contain;transition:transform .5s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 20px 30px rgba(26,21,16,.25))}
+.item:hover .item__img img{transform:translateY(-8px) scale(1.03)}
+.item__info{padding:24px 28px 32px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:end;border-top:1px solid var(--rule)}
+.item__num{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;color:var(--ink-mute);text-transform:uppercase;margin-bottom:6px}
+.item__name{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:32px;line-height:.95;letter-spacing:-.02em;color:var(--ink)}
+.item__price{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.08em;color:var(--ink)}
+.item__add{display:inline-block;margin-top:14px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;color:var(--accent);text-transform:uppercase;border-bottom:1px solid var(--accent);padding-bottom:3px;cursor:pointer}
+
+/* ===== MANIFESTO ===== */
+.manifesto{padding:120px 28px}
+.manifesto__inner{max-width:1100px;margin:0 auto}
+.manifesto__label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.3em;color:var(--ink-mute);text-transform:uppercase;margin-bottom:40px}
+.manifesto__text{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:clamp(32px,4.5vw,64px);line-height:1.15;letter-spacing:-.02em;color:var(--ink)}
+.manifesto__text em{color:var(--accent);font-style:italic}
+.manifesto__text .line{display:block}
+.manifesto__sign{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.3em;color:var(--ink-mute);text-transform:uppercase;margin-top:48px}
+
+/* ===== LOOKBOOK ===== */
+.lookbook{padding-bottom:80px}
+.looks{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:min-content;gap:4px}
+.look{position:relative;overflow:hidden;background:var(--bg-2);aspect-ratio:3/4}
+.look--a{grid-column:span 7;aspect-ratio:16/11}
+.look--b{grid-column:span 5;aspect-ratio:3/4}
+.look--c{grid-column:span 5;aspect-ratio:4/3}
+.look--d{grid-column:span 7;aspect-ratio:16/10}
+.look__fill{position:absolute;inset:0}
+.look--a .look__fill{background:
+  radial-gradient(circle at 30% 20%, rgba(200,120,70,.5), transparent 60%),
+  linear-gradient(135deg, #8c6a4a 0%, #6b4f38 50%, #3e2f20 100%)}
+.look--b .look__fill{background:
+  radial-gradient(circle at 70% 60%, rgba(245,239,227,.4), transparent 60%),
+  linear-gradient(180deg, #a69476 0%, #4d4330 100%)}
+.look--c .look__fill{background:
+  radial-gradient(circle at 50% 50%, rgba(220,180,140,.4), transparent 60%),
+  linear-gradient(135deg, #7a7050 0%, #2a2819 100%)}
+.look--d .look__fill{background:
+  radial-gradient(circle at 20% 80%, rgba(184,68,31,.4), transparent 60%),
+  linear-gradient(135deg, #5c4a3a 0%, #2d2318 100%)}
+.look__label{position:absolute;bottom:24px;left:24px;color:var(--cream);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.25em;text-transform:uppercase;z-index:2;text-shadow:0 1px 4px rgba(0,0,0,.4)}
+.look__label strong{display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:22px;letter-spacing:-.01em;margin-top:6px;text-transform:none}
+
+/* ===== FOOTER ===== */
+.footer{background:var(--ink);color:var(--bg);padding:96px 28px 32px;margin-top:40px}
+.footer__inner{max-width:1440px;margin:0 auto}
+.footer__big{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:clamp(56px,10vw,160px);line-height:.9;letter-spacing:-.03em;color:var(--bg);margin-bottom:64px}
+.footer__big em{color:var(--accent-2)}
+.footer__grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;padding-top:48px;border-top:1px solid rgba(235,228,214,.2)}
+.footer__col h4{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.25em;color:var(--ink-mute);text-transform:uppercase;margin-bottom:20px;font-weight:400}
+.footer__col a,.footer__col p{color:var(--bg);text-decoration:none;font-family:'Cormorant Garamond',sans-serif;font-size:15px;line-height:1.7;display:block;transition:color .2s}
+.footer__col a:hover{color:var(--accent-2)}
+.newsletter{display:flex;border-bottom:1px solid rgba(235,228,214,.3);padding-bottom:4px;max-width:360px}
+.newsletter input{flex:1;background:none;border:none;color:var(--bg);font-family:'Cormorant Garamond',sans-serif;font-size:14px;padding:10px 0;outline:none}
+.newsletter input::placeholder{color:var(--ink-mute)}
+.newsletter button{background:none;border:none;color:var(--bg);cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding:10px 0 10px 16px;transition:color .2s}
+.newsletter button:hover{color:var(--accent-2)}
+.footer__bottom{display:flex;justify-content:space-between;align-items:center;padding-top:40px;margin-top:48px;border-top:1px solid rgba(235,228,214,.15);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.25em;color:var(--ink-mute);text-transform:uppercase}
+
+/* ===== DRAWER ===== */
+.drawer{position:fixed;inset:0;z-index:200;pointer-events:none;visibility:hidden}
+.drawer.is-open{pointer-events:auto;visibility:visible}
+.drawer__overlay{position:absolute;inset:0;background:rgba(26,21,16,.5);opacity:0;transition:opacity .3s}
+.drawer.is-open .drawer__overlay{opacity:1}
+.drawer__panel{position:absolute;top:0;right:0;height:100%;width:min(440px,92vw);background:var(--bg);border-left:1px solid var(--rule);transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-24px 0 60px rgba(26,21,16,.25)}
+.drawer.is-open .drawer__panel{transform:translateX(0)}
+.drawer__head{padding:28px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--rule);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;color:var(--ink);text-transform:uppercase}
+.drawer__close{background:none;border:none;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:28px;color:var(--ink);cursor:pointer;line-height:1}
+.drawer__items{flex:1;padding:16px 28px;overflow-y:auto}
+.drawer__empty{text-align:center;padding:80px 20px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:var(--ink-soft);line-height:1.4}
+.drawer__item{display:grid;grid-template-columns:72px 1fr auto;gap:16px;align-items:center;padding:20px 0;border-bottom:1px solid var(--rule)}
+.drawer__item-img{width:72px;height:90px;background:var(--bg-2);display:flex;align-items:center;justify-content:center;padding:6px}
+.drawer__item-img img{width:100%;height:100%;object-fit:contain}
+.drawer__item-info{display:flex;flex-direction:column;gap:4px}
+.drawer__item-name{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;letter-spacing:-.01em;color:var(--ink);line-height:1}
+.drawer__item-meta{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.15em;color:var(--ink-mute);text-transform:uppercase;margin-top:4px}
+.drawer__item-price{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--ink);letter-spacing:.05em}
+.drawer__item-rm{background:none;border:none;color:var(--accent);cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;margin-top:4px;padding:0}
+.drawer__item-rm:hover{text-decoration:underline}
+.drawer__foot{padding:24px 28px 32px;border-top:1px solid var(--rule)}
+.drawer__total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;color:var(--ink);text-transform:uppercase}
+.drawer__total-value{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:28px;letter-spacing:-.01em;text-transform:none}
+.drawer__checkout{width:100%;padding:18px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:background .2s}
+.drawer__checkout:hover:not(:disabled){background:var(--accent);border-color:var(--accent)}
+.drawer__checkout:disabled{opacity:.4;cursor:not-allowed}
+
+/* ===== MENU OVERLAY ===== */
+.menu{position:fixed;inset:0;z-index:150;pointer-events:none;visibility:hidden;background:var(--bg);opacity:0;transition:opacity .3s;display:flex;flex-direction:column;padding:28px}
+.menu.is-open{pointer-events:auto;visibility:visible;opacity:1}
+.menu__top{display:flex;justify-content:space-between;align-items:center;padding-bottom:28px;border-bottom:1px solid var(--rule)}
+.menu__close{background:none;border:none;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;color:var(--ink);text-transform:uppercase;cursor:pointer}
+.menu__list{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding-bottom:10vh}
+.menu__list a{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:clamp(56px,10vw,120px);line-height:1;letter-spacing:-.03em;color:var(--ink);text-decoration:none;transition:color .2s}
+.menu__list a:hover{color:var(--accent)}
+.menu__foot{display:flex;justify-content:space-between;padding-top:28px;border-top:1px solid var(--rule);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;color:var(--ink-mute);text-transform:uppercase}
+
+/* ===== COOKIES ===== */
+.cookies{position:fixed;bottom:24px;left:24px;right:24px;max-width:580px;margin:0 auto;padding:20px 24px;z-index:80;background:var(--ink);color:var(--bg);display:flex;align-items:center;gap:20px;flex-wrap:wrap;transform:translateY(120%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.cookies.is-visible{transform:translateY(0)}
+.cookies.is-visible.is-leaving{transform:translateY(120%)}
+.cookies p{flex:1;min-width:240px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;line-height:1.5;color:var(--bg);text-transform:uppercase}
+.cookies__actions{display:flex;gap:8px}
+.cookies__actions button{padding:10px 16px;border:1px solid rgba(235,228,214,.3);background:none;color:var(--bg);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
+.cookies__actions .accept{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.cookies__actions button:hover{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+
+/* ===== marca: Cinzel em logo e títulos; Cormorant italic em slogans e nomes ===== */
+.nav__logo,.sec-head h2,.menu__list a{font-family:'Cinzel',serif;font-style:normal;text-transform:uppercase;letter-spacing:.18em}
+.nav__logo{font-size:18px;letter-spacing:.32em;font-weight:500}
+.sec-head h2{font-size:clamp(30px,4.4vw,60px);line-height:1.1;font-weight:400}
+.menu__list a{font-size:clamp(32px,6vw,72px);line-height:1.2}
+.hero__title{font-weight:500;line-height:.95;letter-spacing:-.02em;font-size:clamp(60px,8.4vw,140px)}
+.hero__caption{font-size:24px;line-height:1.3;font-style:italic}
+.item__name{font-weight:500;font-size:36px}
+.manifesto__text,.footer__big{font-weight:500}
+.footer__col a,.footer__col p{font-size:19px}
+.newsletter input{font-size:18px}
+.footer{--ink-mute:rgba(244,237,224,.62)}
+.hero__img::before{background:var(--bg-2)}
+.item:hover{background:#e5dcc8}
+.nav__right{display:flex;gap:20px;align-items:center}
+.nav__menu{display:none}
+.btn{white-space:nowrap}
+.hero__actions{flex-wrap:wrap}
+.item__price{white-space:nowrap}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px){
+  .nav{padding:14px 20px}
+  .nav__links{display:none}
+  .nav__menu{display:flex}
+  .hero{padding:48px 20px 32px}
+  .hero__grid{grid-template-columns:1fr;gap:24px;min-height:auto}
+  .hero__img{aspect-ratio:1/1}
+  .grid{grid-template-columns:1fr}
+  .sec-head{flex-direction:column;align-items:flex-start}
+  .sec-head h2{max-width:100%}
+  .sec-head__meta{text-align:left}
+  section{padding:24px 20px 72px}
+  .manifesto{padding:72px 20px}
+  .looks{grid-template-columns:1fr}
+  .look--a,.look--b,.look--c,.look--d{grid-column:span 1;aspect-ratio:3/4}
+  .footer{padding:72px 20px 24px}
+  .footer__grid{grid-template-columns:1fr 1fr;gap:32px}
+  .footer__bottom{flex-direction:column;gap:12px;align-items:flex-start}
+  .ticker__track{animation-duration:20s}
+  .divider{margin:32px auto}
+}
+
+/* ===== hero com a arara (assets/rail, build: cd rail && npm run build:site) ===== */
+.hero--rail{max-width:none;padding:56px 0 40px;text-align:center}
+.hero--rail .hero__head{display:flex;flex-direction:column;align-items:center;gap:20px;padding:0 20px}
+.hero--rail .hero__title{font-size:clamp(48px,6.4vw,104px)}
+.hero--rail .hero__actions{justify-content:center;margin-top:0}
+#circles-rail{min-height:420px}
+.nav__logo{align-items:center}
+.nav__logo img{display:block;height:34px;width:auto;filter:brightness(0)}
+</style>
+<link rel="stylesheet" href="assets/rail/rail.css">
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- NAV -->
+<header class="nav">
+  <a href="#top" class="nav__logo" aria-label="CIRCLES Supply — início"><img src="assets/logo-circles.png" alt="CIRCLES"><em>Supply</em></a>
+  <nav class="nav__links" aria-label="Principal">
+    <a href="#drop">Drop 001</a>
+    <a href="#lookbook">Lookbook</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <div class="nav__right">
+    <button class="nav__cart nav__menu" id="menuBtn" aria-label="Abrir menu">Menu</button>
+    <button class="nav__cart" id="cartBtn" aria-label="Abrir sacola">
+      Bag <span class="n" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track" id="ticker"></div>
+</div>
+
+<!-- HERO -->
+<section class="hero hero--rail" id="top">
+  <div class="hero__head">
+    <div class="hero__eyebrow">
+      <span class="dot"></span>
+      <span>Drop 001 · For restless minds</span>
+    </div>
+    <h1 class="hero__title">paint the sky <span>with your dreams</span></h1>
+  </div>
+  <div id="circles-rail" data-caption="Passe o mouse na arara. Clique numa peça pra tirar do cabide e ver as costas."></div>
+  <div class="hero__actions">
+    <a href="#drop" class="btn">Ver o drop →</a>
+    <a href="#sobre" class="btn btn--ghost">Manifesto</a>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="divider" aria-hidden="true">
+  <span class="divider__line"></span>
+  <span class="divider__label">02 — O Drop</span>
+  <span class="divider__line"></span>
+</div>
+
+<!-- DROP -->
+<section id="drop">
+  <div class="sec-head">
+    <h2>Drop 001</h2>
+    <div class="sec-head__meta">
+      04 peças<br/>
+      Quantidade limitada
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</section>
+
+<!-- DIVIDER -->
+<div class="divider" aria-hidden="true">
+  <span class="divider__line"></span>
+  <span class="divider__label">03 — Lookbook</span>
+  <span class="divider__line"></span>
+</div>
+
+<!-- LOOKBOOK -->
+<section class="lookbook" id="lookbook">
+  <div class="sec-head">
+    <h2>Lookbook</h2>
+    <div class="sec-head__meta">
+      Placeholder<br/>
+      Fotos pendentes
+    </div>
+  </div>
+
+  <div class="looks">
+    <figure class="look look--a"><div class="look__fill"></div><span class="look__label">Look 01 · foto pendente</span></figure>
+    <figure class="look look--b"><div class="look__fill"></div><span class="look__label">Look 02 · foto pendente</span></figure>
+    <figure class="look look--c"><div class="look__fill"></div><span class="look__label">Look 03 · foto pendente</span></figure>
+    <figure class="look look--d"><div class="look__fill"></div><span class="look__label">Look 04 · foto pendente</span></figure>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="divider" aria-hidden="true">
+  <span class="divider__line"></span>
+  <span class="divider__label">04 — Manifesto</span>
+  <span class="divider__line"></span>
+</div>
+
+<!-- MANIFESTO -->
+<section class="manifesto" id="sobre">
+  <div class="manifesto__inner">
+    <p class="manifesto__text">
+      <span class="line">CIRCLES não persegue tendência.</span>
+      <span class="line">Cada peça é desenhada pra <em>girar mais que uma volta</em> —</span>
+      <span class="line">construída devagar, em quantidade pequena,</span>
+      <span class="line">vestida até o tecido lembrar quem você é.</span>
+    </p>
+    <div class="manifesto__sign">Circles Supply · Est. 2024 · Curitiba</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" id="contato">
+  <div class="footer__inner">
+    <div class="footer__big">
+      <em>dreams are built with small steps</em>
+    </div>
+
+    <div class="footer__grid">
+      <div class="footer__col">
+        <h4>Receba primeiro</h4>
+        <form class="newsletter" id="newsletter">
+          <input type="email" placeholder="seu@email.com" required>
+          <button type="submit">Entrar →</button>
+        </form>
+      </div>
+      <div class="footer__col">
+        <h4>Navegar</h4>
+        <a href="#drop">Drop 001</a>
+        <a href="#lookbook">Lookbook</a>
+        <a href="#sobre">Manifesto</a>
+      </div>
+      <div class="footer__col">
+        <h4>Onde achar</h4>
+        <a href="#">Instagram</a>
+        <a href="#">TikTok</a>
+        <a href="mailto:contato@circles.br">contato@circles.br</a>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>© <span id="year"></span> Circles Supply</span>
+      <span>Feito em Curitiba — PR · Brasil</span>
+    </div>
+  </div>
+</footer>
+
+<!-- MENU OVERLAY -->
+<div class="menu" id="menuOverlay" aria-hidden="true">
+  <div class="menu__top">
+    <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-mute)">Menu</span>
+    <button class="menu__close" id="menuClose">× Fechar</button>
+  </div>
+  <nav class="menu__list" aria-label="Navegação principal">
+    <a href="#drop">Drop 001</a>
+    <a href="#lookbook">Lookbook</a>
+    <a href="#sobre">Manifesto</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <div class="menu__foot">
+    <span>Circles Supply · Curitiba</span>
+    <span>Drop 001 · Outono 26</span>
+  </div>
+</div>
+
+<!-- DRAWER -->
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer__overlay" data-close></div>
+  <div class="drawer__panel" role="dialog" aria-label="Sacola">
+    <header class="drawer__head">
+      <span>Sacola · <span id="drawerCount">0</span> itens</span>
+      <button class="drawer__close" data-close aria-label="Fechar">×</button>
+    </header>
+    <div class="drawer__items" id="drawerItems">
+      <p class="drawer__empty">Sacola vazia.<br/>Volte quando o drop chamar.</p>
+    </div>
+    <footer class="drawer__foot">
+      <div class="drawer__total">
+        <span>Total</span>
+        <span class="drawer__total-value" id="drawerTotal">R$ 0,00</span>
+      </div>
+      <button class="drawer__checkout" id="checkoutBtn" disabled>Finalizar via WhatsApp →</button>
+    </footer>
+  </div>
+</aside>
+
+<!-- COOKIES -->
+<div class="cookies" id="cookies">
+  <p>Cookies para melhorar sua experiência. Sem rastreio invasivo.</p>
+  <div class="cookies__actions">
+    <button data-cookie="reject">Recusar</button>
+    <button class="accept" data-cookie="accept">Aceitar</button>
+  </div>
+</div>
+
+<script>
+/* TODO: número real (DDI+DDD+número) antes de publicar */
+const WHATSAPP = '5500000000000';
+const CART_KEY='circles_site_cart';
+const COOKIE_KEY='circles_cookies_v1';
+
+const PRODUCTS = [
+  { id:'crc-001', code:'CRC—001', name:'Paint the Sky', price:189, img:'./tee-001-cutout.png' },
+  { id:'crc-002', code:'CRC—002', name:'Cherub Globe',  price:189, img:'./tee-002-cutout.png' },
+  { id:'crc-003', code:'CRC—003', name:'Tribal Dance',  price:189, img:'./tee-003-cutout.png' },
+  { id:'crc-004', code:'CRC—004', name:'Classic',       price:159, img:'./tee-004-cutout.png' }
+];
+
+const fmt = n => 'R$ ' + n.toFixed(2).replace('.',',');
+
+const Cart = {
+  load(){ try{ return JSON.parse(localStorage.getItem(CART_KEY))||[] }catch{ return [] } },
+  save(c){ localStorage.setItem(CART_KEY, JSON.stringify(c)) },
+  add(p){
+    const items = this.load();
+    const ex = items.find(i=>i.id===p.id);
+    if(ex) ex.qty += 1; else items.push({id:p.id,name:p.name,code:p.code,price:p.price,img:p.img,qty:1});
+    this.save(items);
+  },
+  remove(id){ this.save(this.load().filter(i=>i.id!==id)) },
+  count(){ return this.load().reduce((a,i)=>a+i.qty,0) },
+  total(){ return this.load().reduce((a,i)=>a+i.qty*i.price,0) }
+};
+
+function renderTicker(){
+  const words = ['For restless minds','High quality thoughts','Dreams are built with small steps','Paint the sky with your dreams','Curitiba — PR'];
+  const line = words.join(' ✱ ');
+  const seq = (line + ' ✱ ').repeat(4);
+  document.getElementById('ticker').innerHTML = `<span>${seq}</span><span>${seq}</span>`;
+}
+
+function renderGrid(){
+  const grid = document.getElementById('grid');
+  grid.innerHTML = PRODUCTS.map(p => `
+    <a class="item" href="#" data-id="${p.id}">
+      <div class="item__img"><img src="${p.img}" alt="${p.name}"></div>
+      <div class="item__info">
+        <div>
+          <div class="item__num">${p.code}</div>
+          <div class="item__name">${p.name}</div>
+          <span class="item__add">Add to bag</span>
+        </div>
+        <div class="item__price">${fmt(p.price)}</div>
+      </div>
+    </a>
+  `).join('');
+
+  grid.querySelectorAll('.item').forEach(el => {
+    el.addEventListener('click', e => {
+      e.preventDefault();
+      const p = PRODUCTS.find(x => x.id === el.dataset.id);
+      if(p){ Cart.add(p); syncCart(); openDrawer(); }
+    });
+  });
+}
+
+function renderDrawer(){
+  const box = document.getElementById('drawerItems');
+  const items = Cart.load();
+  if(items.length===0){
+    box.innerHTML = '<p class="drawer__empty">Sacola vazia.<br/>Volte quando o drop chamar.</p>';
+    document.getElementById('checkoutBtn').disabled = true;
+    return;
+  }
+  box.innerHTML = items.map(it => `
+    <div class="drawer__item">
+      <div class="drawer__item-img"><img src="${it.img}" alt=""></div>
+      <div class="drawer__item-info">
+        <span class="drawer__item-name">${it.name}</span>
+        <span class="drawer__item-meta">${it.code} · x${it.qty}</span>
+        <button class="drawer__item-rm" data-rm="${it.id}">Remover</button>
+      </div>
+      <span class="drawer__item-price">${fmt(it.price*it.qty)}</span>
+    </div>
+  `).join('');
+  document.getElementById('checkoutBtn').disabled = false;
+
+  box.querySelectorAll('[data-rm]').forEach(b => {
+    b.addEventListener('click', ()=>{ Cart.remove(b.dataset.rm); syncCart(); renderDrawer(); });
+  });
+}
+
+function syncCart(){
+  const c = Cart.count(), t = Cart.total();
+  document.getElementById('cartCount').textContent = c;
+  document.getElementById('drawerCount').textContent = c;
+  document.getElementById('drawerTotal').textContent = fmt(t);
+  document.getElementById('cartBtn').classList.toggle('has-items', c > 0);
+}
+
+function openDrawer(){
+  document.getElementById('drawer').classList.add('is-open');
+  document.body.style.overflow='hidden';
+  renderDrawer();
+}
+function closeDrawer(){
+  document.getElementById('drawer').classList.remove('is-open');
+  document.body.style.overflow='';
+}
+function openMenu(){
+  document.getElementById('menuOverlay').classList.add('is-open');
+  document.body.style.overflow='hidden';
+}
+function closeMenu(){
+  document.getElementById('menuOverlay').classList.remove('is-open');
+  document.body.style.overflow='';
+}
+
+function checkout(){
+  const items = Cart.load();
+  if(!items.length) return;
+  const lines = items.map(i => `• ${i.name} (${i.code}) x${i.qty} — ${fmt(i.price*i.qty)}`).join('\n');
+  const msg = `Olá Circles, quero finalizar este pedido:\n\n${lines}\n\nTotal: ${fmt(Cart.total())}`;
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+}
+
+function bindCookies(){
+  const el = document.getElementById('cookies');
+  if(localStorage.getItem(COOKIE_KEY)){ el.style.display='none'; return; }
+  setTimeout(() => el.classList.add('is-visible'), 900);
+  el.querySelectorAll('[data-cookie]').forEach(b => {
+    b.addEventListener('click', ()=>{
+      localStorage.setItem(COOKIE_KEY, b.dataset.cookie);
+      el.classList.add('is-leaving');
+      setTimeout(()=>el.style.display='none', 500);
+    });
+  });
+}
+
+document.addEventListener('DOMContentLoaded', ()=>{
+  document.getElementById('year').textContent = new Date().getFullYear();
+  renderTicker();
+  renderGrid();
+  syncCart();
+  bindCookies();
+
+  document.getElementById('cartBtn').addEventListener('click', openDrawer);
+  document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeDrawer));
+  document.getElementById('checkoutBtn').addEventListener('click', checkout);
+
+  document.getElementById('menuBtn').addEventListener('click', openMenu);
+  document.getElementById('menuClose').addEventListener('click', closeMenu);
+  document.querySelectorAll('.menu a').forEach(a => a.addEventListener('click', closeMenu));
+
+  document.getElementById('newsletter').addEventListener('submit', e => {
+    e.preventDefault();
+    e.target.querySelector('button').textContent = '✓ Inscrito';
+  });
+
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape'){ closeDrawer(); closeMenu(); }
+  });
+});
+</script>
+<script type="module" src="assets/rail/rail.js"></script>
+</body>
 </html>
