@@ -42,13 +42,13 @@ a{color:inherit}
 .notice{background:var(--green);color:var(--paper);text-align:center;padding:9px var(--gut);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
 
 /* ===== NAV: links | logo | sacola ===== */
-.nav{position:sticky;top:0;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:14px var(--gut);background:color-mix(in oklab,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.nav{position:sticky;top:0;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:16px var(--gut);background:var(--bg);border-bottom:1px solid var(--rule)}
 .nav__links{display:flex;gap:28px}
 .nav__links a,.nav__cart{font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--ink);background:none;border:0;cursor:pointer}
 .nav__links a:hover,.nav__cart:hover{color:var(--green-2)}
-.nav__logo{display:flex;flex-direction:column;align-items:center;gap:7px;text-decoration:none;color:var(--ink)}
-.nav__logo img{display:block;height:28px;width:auto;filter:brightness(0)}
-.nav__logo em{font-style:normal;font-size:9px;font-weight:500;letter-spacing:.42em;text-transform:uppercase;color:var(--ink-mute);padding-left:.42em}
+.nav__logo{display:flex;flex-direction:column;align-items:stretch;gap:6px;text-decoration:none;color:var(--ink)}
+.nav__logo img{display:block;height:56px;width:auto}
+.nav__logo em{display:flex;justify-content:space-between;font-style:normal;font-size:11px;font-weight:600;line-height:1;text-transform:uppercase;color:#00576a}
 .nav__right{display:flex;justify-content:flex-end;gap:22px;align-items:center}
 .nav__cart{display:inline-flex;align-items:center;gap:8px;min-height:44px}
 .nav__cart .n{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;border:1px solid var(--ink);font-size:10px;letter-spacing:0}
@@ -185,6 +185,8 @@ section{padding:clamp(56px,7vw,104px) var(--gut)}
   .nav__contact{display:none}
   .nav{grid-template-columns:auto 1fr auto}
   .nav__logo{grid-column:2}
+  .nav__logo img{height:40px}
+  .nav__logo em{font-size:9px}
   .nav__right{grid-column:3}
   .looks{grid-template-columns:repeat(2,minmax(0,1fr))}
   .look--a,.look--b,.look--c,.look--d{grid-column:span 2;grid-row:auto;aspect-ratio:4/3}
@@ -212,7 +214,7 @@ section{padding:clamp(56px,7vw,104px) var(--gut)}
     <a href="#sobre">Sobre</a>
   </nav>
   <button class="nav__cart nav__menu" id="menuBtn" aria-label="Abrir menu">Menu</button>
-  <a href="#top" class="nav__logo" aria-label="CIRCLES Supply — início"><img src="assets/logo-circles.png" alt="CIRCLES"><em>Supply</em></a>
+  <a href="#top" class="nav__logo" aria-label="CIRCLES Supply — início"><img src="assets/logo-circles.png" alt="CIRCLES"><em aria-hidden="true"><span>S</span><span>U</span><span>P</span><span>P</span><span>L</span><span>Y</span></em></a>
   <div class="nav__right">
     <a class="nav__cart nav__contact" href="#contato">Contato</a>
     <button class="nav__cart" id="cartBtn" aria-label="Abrir sacola">
